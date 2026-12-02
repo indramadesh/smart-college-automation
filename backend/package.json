@@ -1,0 +1,33 @@
+{
+  "name": "smart-college-backend",
+  "version": "1.0.0",
+  "description": "Smart College Management System - API (modular monolith)",
+  "main": "src/server.js",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:create": "node src/db/createDatabase.js",
+    "migrate": "node src/db/migrate.js",
+    "seed": "node src/db/seed.js",
+    "setup": "npm run db:create && npm run migrate && npm run seed",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "roles:apply-defaults": "node src/core/defaultRoles.js",
+    "roles:reset-defaults": "node src/core/defaultRoles.js --reset"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.1.1",
+    "pg": "^8.20.0",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.3",
+    "zod": "^4.1.12"
+  }
+}
